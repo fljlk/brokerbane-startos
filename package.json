@@ -1,0 +1,17 @@
+{
+  "name": "brokerbane-startos",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "lint": "eslint startos",
+    "format:check": "prettier --config node_modules/@start9labs/start-sdk/prettier.config.json --check startos",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "test:docker": "bash test/docker/test_package.sh"
+  },
+  "dependencies": {
+    "@start9labs/start-sdk": "4.1.0"
+  },
+  "overrides": {
+    "@start9labs/start-sdk": "$@start9labs/start-sdk"
+  }
+}

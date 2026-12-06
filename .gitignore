@@ -1,0 +1,12 @@
+*.s9pk
+startos/*.js
+node_modules/
+.DS_Store
+.vscode/
+docker-images
+javascript
+ncc-cache
+# Docker rehearsal scratch data
+test/docker/.work/
+# Local gitleaks rules naming your own server, domain or home folder
+.gitleaks.local.toml

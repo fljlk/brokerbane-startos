@@ -1,0 +1,15 @@
+# gitleaks configuration (tracked): gitleaks' default rule set.
+#
+# Rules naming your own server, domain or home folder go in an untracked
+# `.gitleaks.local.toml`, which scripts/gitleaks-staged.sh prefers:
+#
+#   [extend]
+#   path = ".gitleaks.toml"
+#
+#   [[rules]]
+#   id = "operator-domain"
+#   description = "Operator domain must not be committed"
+#   regex = '''(?i)example\.com'''
+
+[extend]
+useDefault = true

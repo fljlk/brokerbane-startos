@@ -1,0 +1,30 @@
+# Install with `pre-commit install`. Local hooks only, so there are no
+# third-party hook repositories to pin: gitleaks is installed per
+# CONTRIBUTING.md, everything else comes from the lockfile.
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (staged changes)
+        entry: scripts/gitleaks-staged.sh
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: typecheck
+        name: tsc --noEmit
+        entry: npm run --silent check
+        language: system
+        pass_filenames: false
+        files: '^(startos/.*\.ts|tsconfig\.json|package(-lock)?\.json)$'
+      - id: lint
+        name: eslint
+        entry: npm run --silent lint
+        language: system
+        pass_filenames: false
+        files: '^(startos/.*\.ts|eslint\.config\.mjs)$'
+      - id: unit-tests
+        name: unit tests
+        entry: npm test --silent
+        language: system
+        pass_filenames: false
+        files: '^(startos/|test/|upstream-project$|LICENSE$|icon\.svg$|README\.md|instructions\.md)'
