@@ -3,7 +3,7 @@ import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 // brokerbane migrates its own database and vault on start; the package has no
 // data of its own to migrate.
 export const current = VersionInfo.of({
-  version: '0.1.0:0',
+  version: '0.1.0:1',
   releaseNotes: {
     en_US: 'Initial release of brokerbane for StartOS.',
     es_ES: 'Primera versión de brokerbane para StartOS.',
