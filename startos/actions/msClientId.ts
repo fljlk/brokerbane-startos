@@ -1,7 +1,7 @@
 import { storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
-import { clientIdPattern, normalizeClientId } from '../clientId'
+import { clientIdInputPattern, normalizeClientId } from '../clientId'
 
 // Sets BROKERBANE_MS_CLIENT_ID to the user's own Entra app. main.ts reads
 // store.json reactively, so a running service restarts with the new value.
@@ -28,7 +28,7 @@ export const msClientId = sdk.Action.withInput(
       placeholder: '00000000-0000-0000-0000-000000000000',
       patterns: [
         {
-          regex: clientIdPattern,
+          regex: clientIdInputPattern,
           description: i18n(
             'Must look like 00000000-0000-0000-0000-000000000000.',
           ),

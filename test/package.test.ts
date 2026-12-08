@@ -5,7 +5,11 @@ import assert from 'node:assert/strict'
 import { readFileSync, readlinkSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { clientIdPattern, normalizeClientId } from '../startos/clientId.ts'
+import {
+  clientIdInputPattern,
+  clientIdPattern,
+  normalizeClientId,
+} from '../startos/clientId.ts'
 
 const read = (path: string): string =>
   readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -35,6 +39,17 @@ test('the client ID pattern accepts GUIDs only', () => {
     `g${guid.slice(1)}`,
   ]) {
     assert.ok(!pattern.test(bad), bad)
+  }
+})
+
+test('the action field also takes a pasted ID with spaces around it', () => {
+  const input = new RegExp(clientIdInputPattern)
+  const stored = new RegExp(clientIdPattern)
+  const pasted = ` ${guid}\t`
+  assert.ok(input.test(pasted))
+  assert.ok(stored.test(normalizeClientId(pasted) ?? ''))
+  for (const bad of ['not-a-guid', ` ${guid}x `, `${guid} ${guid}`, '   ']) {
+    assert.ok(!input.test(bad), bad)
   }
 })
 

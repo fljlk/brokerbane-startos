@@ -12,6 +12,7 @@
     "@start9labs/start-sdk": "4.1.0"
   },
   "overrides": {
-    "@start9labs/start-sdk": "$@start9labs/start-sdk"
+    "@start9labs/start-sdk": "$@start9labs/start-sdk",
+    "fast-xml-parser": "^5.12.1"
   }
 }

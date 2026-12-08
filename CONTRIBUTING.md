@@ -56,6 +56,19 @@ make x86 arm         # brokerbane_x86_64.s9pk and brokerbane_aarch64.s9pk
 
 Only a StartOS server can confirm the real proxy and its address (`sdk.getOsIp`), Tor and LAN reachability, the actions and `store.json`, backups through StartOS, and install, update and uninstall.
 
+### On a StartOS server
+
+Sideload the `.s9pk` for the server's architecture (**System, Sideload** in the web UI, or `make install`), then check:
+
+1. **Fresh install:** the service starts and turns healthy; the Dashboard asks for a new instance password.
+2. **Dashboard over each address** (LAN, `.local`, Tor if enabled): sign in works. Signing in from another computer and reading the service's logs shows that computer's address, not the proxy's.
+3. **Microsoft Sign-in:** a client ID pasted with spaces around it is accepted; the service restarts and the vault locks; in the Dashboard, adding an Outlook.com mailbox offers Microsoft sign-in. Running the action with the field empty turns it off again.
+4. **Restart:** data stays, the vault is locked until you sign in.
+5. **Reset Password:** refused while running; while stopped it succeeds, and after a start the Dashboard asks for a new password while people and letters remain.
+6. **Backup and restore:** back up through StartOS, change something, restore: the change is gone and the password in use at backup time unlocks the vault.
+7. **Update:** sideloading a newer build over an installed one keeps the data.
+8. **Uninstall, then install again:** everything starts empty, Microsoft sign-in off.
+
 ## Commits and pull requests
 
 - **Commits:** small, signed, [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `build:`, `ci:`, `test:`, `chore:`), one concern each.
